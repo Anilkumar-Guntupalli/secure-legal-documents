@@ -11,8 +11,10 @@ __pycache__/
 .coverage
 htmlcov/
 
-# macOS
+# macOS & IDE
 .DS_Store
+.vscode/
+.idea/
 
 # Local uploads and generated files
 uploads/

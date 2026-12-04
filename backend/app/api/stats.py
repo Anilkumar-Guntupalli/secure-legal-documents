@@ -13,6 +13,13 @@ from app.core.checkpoint_client import (
 )
 from app.core.database import get_db
 from app.core.integrity_signatures import verify_integrity_attestations
+from app.core.roles import (
+    ADMIN_ROLES,
+    AUDITOR_ROLES,
+    FORENSIC_ROLES,
+    INVESTIGATOR_ROLES,
+    LEGAL_ROLES,
+)
 from app.models import Asset, Case, Document, User
 from app.models.asset import AssetLifecycleEvent
 
@@ -23,7 +30,8 @@ router = APIRouter(
 )
 
 DbSession = Annotated[Session, Depends(get_db)]
-StatsViewer = Annotated[User, Depends(require_roles("admin", "investigator"))]
+STATS_ROLES = ADMIN_ROLES | INVESTIGATOR_ROLES | LEGAL_ROLES | FORENSIC_ROLES | AUDITOR_ROLES
+StatsViewer = Annotated[User, Depends(require_roles(*STATS_ROLES))]
 
 
 def _require_checkpoint(db: Session) -> None:
@@ -40,10 +48,18 @@ def get_stats(db: DbSession, current_user: StatsViewer):
     """Return aggregated statistics for the LexVault system."""
     _require_checkpoint(db)
 
-    # Case counts
+    # Case counts (case-insensitive status handling)
     total_cases = db.query(Case).count()
-    open_cases = db.query(Case).filter(Case.status == "OPEN").count()
-    closed_cases = db.query(Case).filter(Case.status == "CLOSED").count()
+    open_cases = (
+        db.query(Case)
+        .filter(func.upper(Case.status).in_(["OPEN", "UNDER_INVESTIGATION"]))
+        .count()
+    )
+    closed_cases = (
+        db.query(Case)
+        .filter(func.upper(Case.status) == "CLOSED")
+        .count()
+    )
 
     # Document counts
     total_documents = db.query(Document).count()

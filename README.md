@@ -125,6 +125,8 @@ secure-legal-documents/
 │   │   └── create_admin.py      # Interactive admin provisioning CLI
 │   ├── deployment/              # macOS launchd plist template for checkpoint daemon
 │   └── tests/                   # 15 pytest suites (105 automated tests)
+├── docs/
+│   └── screenshots/             # Verified application UI walkthrough screenshots
 ├── frontend/
 │   ├── public/                  # Official LexVault shield favicon & assets
 │   └── src/
@@ -132,9 +134,7 @@ secure-legal-documents/
 │       ├── App.css              # Enterprise light-mode design system & table styles
 │       └── main.tsx             # React entrypoint
 ├── .env.example                 # Template environment variables
-├── requirements.txt             # Python dependencies
-├── FINAL_AUDIT_REPORT.md        # Independent security & forensic audit summary
-└── UI_UX_FINAL_REDESIGN_REPORT.md
+└── requirements.txt             # Python dependencies
 ```
 
 ---

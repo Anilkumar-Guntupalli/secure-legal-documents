@@ -3346,7 +3346,7 @@ function App() {
                   </div>
                   <div className="pro-kpi-val">{statsLoading ? "…" : (statsData?.total_cases ?? cases.length)}</div>
                   <div className="pro-kpi-sub">
-                    <span className="status-badge status-active"><span />{statsData?.open_cases ?? cases.filter(c => c.status === 'OPEN').length} active docket{statsData?.open_cases !== 1 ? 's' : ''}</span>
+                    <span className="status-badge status-active"><span />{statsData?.open_cases ?? cases.filter(c => ['OPEN', 'UNDER_INVESTIGATION'].includes((c.status || '').toUpperCase())).length} active docket{(statsData?.open_cases ?? cases.filter(c => ['OPEN', 'UNDER_INVESTIGATION'].includes((c.status || '').toUpperCase())).length) !== 1 ? 's' : ''}</span>
                   </div>
                 </div>
 
@@ -9334,7 +9334,7 @@ function CaseTable({
                   {isPrivileged && onUpdateStatus ? (
                     <select
                       className="case-status-select"
-                      value={item.status}
+                      value={(item.status || 'OPEN').toUpperCase()}
                       onChange={(e) => onUpdateStatus(item.id, e.target.value)}
                       aria-label={`Update status for ${item.case_number}`}
                     >
