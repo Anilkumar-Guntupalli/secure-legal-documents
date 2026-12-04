@@ -9,17 +9,52 @@ LexVault is a full-stack enterprise document management, evidentiary chain-of-cu
 
 ## Table of Contents
 
-1. [Key Capabilities & Modules](#key-capabilities--modules)
-2. [Problem Statement Coverage Matrix](#problem-statement-coverage-matrix)
-3. [Architecture & Repository Layout](#architecture--repository-layout)
-4. [Security Model (RBAC, ABAC & Cryptography)](#security-model-rbac-abac--cryptography)
-5. [Prerequisites & Environment Setup](#prerequisites--environment-setup)
-6. [Database & Independent Checkpoint Service Setup](#database--independent-checkpoint-service-setup)
-7. [Running the Application](#running-the-application)
-8. [Isolated Local Demo Mode](#isolated-local-demo-mode)
-9. [API Endpoint Reference](#api-endpoint-reference)
-10. [Testing & Build Verification](#testing--build-verification)
-11. [Current Prototype Boundaries & Production Notes](#current-prototype-boundaries--production-notes)
+1. [Screenshots](#screenshots)
+2. [Key Capabilities & Modules](#key-capabilities--modules)
+3. [Problem Statement Coverage Matrix](#problem-statement-coverage-matrix)
+4. [Architecture & Repository Layout](#architecture--repository-layout)
+5. [Security Model (RBAC, ABAC & Cryptography)](#security-model-rbac-abac--cryptography)
+6. [Prerequisites & Environment Setup](#prerequisites--environment-setup)
+7. [Database & Independent Checkpoint Service Setup](#database--independent-checkpoint-service-setup)
+8. [Running the Application](#running-the-application)
+9. [Isolated Local Demo Mode](#isolated-local-demo-mode)
+10. [API Endpoint Reference](#api-endpoint-reference)
+11. [Testing & Build Verification](#testing--build-verification)
+12. [Current Prototype Boundaries & Production Notes](#current-prototype-boundaries--production-notes)
+
+---
+
+## Screenshots
+
+### Institutional Sign-In
+Clean role-authenticated portal without public demo credential shortcuts.
+
+![LexVault Institutional Sign-In](./docs/screenshots/01-login.png)
+
+### Operational Overview Dashboard
+Real-time active investigation matters, seized forensic assets, cryptographic attestation status, statutory compliance summary, and evidentiary audit stream.
+
+![LexVault Operational Overview](./docs/screenshots/02-overview.png)
+
+### Case Register
+Structured case register with search, status/officer/department filters, category, priority, ABAC classification clearance, and direct workspace access.
+
+![LexVault Case Register](./docs/screenshots/03-cases-register.png)
+
+### 6-Tab Case Workspace & Court Package Export
+Consolidated docket workspace with Overview, Documents, Evidence & Assets, Timeline, Assigned Officers, and Audit Trail tabs plus tamper-evident ZIP Court Package export.
+
+![LexVault 6-Tab Case Workspace](./docs/screenshots/04-case-workspace.png)
+
+### Document Vault & SHA-256 Verification
+Centralized legal document register featuring version history, integrity-checked downloads, and 1-click copyable SHA-256 checksums.
+
+![LexVault Document Vault](./docs/screenshots/05-documents-vault.png)
+
+### Police Asset Register & Custody Lifecycle
+Physical and digital seized property tracking with barcode tags, custody holders, vault locations, and legal-hold-protected lifecycle transitions.
+
+![LexVault Police Asset Register](./docs/screenshots/06-asset-register.png)
 
 ---
 

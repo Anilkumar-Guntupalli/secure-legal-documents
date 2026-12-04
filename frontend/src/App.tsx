@@ -9283,10 +9283,8 @@ function CaseTable({
             <th>CASE / FIR</th>
             <th>CATEGORY &amp; DEPARTMENT</th>
             <th>PRIORITY &amp; CLEARANCE</th>
-            <th>STATUS</th>
-            <th>ASSIGNED OFFICER</th>
-            <th>CREATED / UPDATED</th>
-            <th>ACTIONS</th>
+            <th>STATUS &amp; OFFICER</th>
+            <th style={{ textAlign: 'right' }}>ACTIONS</th>
           </tr>
         </thead>
 
@@ -9301,7 +9299,10 @@ function CaseTable({
 
                   <div>
                     <strong>{item.title}</strong>
-                    <small>{item.case_number}</small>
+                    <small>
+                      {item.case_number}
+                      {item.created_at ? ` · ${readableDate(item.created_at)}` : ''}
+                    </small>
                   </div>
                 </div>
               </td>
@@ -9329,43 +9330,32 @@ function CaseTable({
               </td>
 
               <td>
-                {isPrivileged && onUpdateStatus ? (
-                  <select
-                    className="case-status-select"
-                    value={item.status}
-                    onChange={(e) => onUpdateStatus(item.id, e.target.value)}
-                    aria-label={`Update status for ${item.case_number}`}
-                  >
-                    <option value="OPEN">OPEN</option>
-                    <option value="UNDER_INVESTIGATION">UNDER INVESTIGATION</option>
-                    <option value="CLOSED">CLOSED</option>
-                    <option value="ARCHIVED">ARCHIVED</option>
-                  </select>
-                ) : (
-                  <span className={`status-badge status-${item.status.toLowerCase().replace(/_/g, '-')}`}>
-                    <span />
-                    {item.status}
-                  </span>
-                )}
-              </td>
-
-              <td>
-                {item.assigned_officer_name ? (
-                  <span className="case-officer-pill">
-                    <UserIcon size={12} />
-                    <span className="case-officer-name">{item.assigned_officer_name}</span>
-                    <span className="case-officer-role">({item.assigned_officer_role?.replace(/_/g, ' ')})</span>
-                  </span>
-                ) : (
-                  <span className="case-officer-unassigned">Unassigned</span>
-                )}
-              </td>
-
-              <td>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 11.5, color: 'var(--text-secondary)' }}>
-                  <span>Created: {readableDate(item.created_at)}</span>
-                  {item.updated_at && (
-                    <span style={{ color: 'var(--text-muted)' }}>Updated: {readableDate(item.updated_at)}</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-start' }}>
+                  {isPrivileged && onUpdateStatus ? (
+                    <select
+                      className="case-status-select"
+                      value={item.status}
+                      onChange={(e) => onUpdateStatus(item.id, e.target.value)}
+                      aria-label={`Update status for ${item.case_number}`}
+                    >
+                      <option value="OPEN">OPEN</option>
+                      <option value="UNDER_INVESTIGATION">UNDER INVESTIGATION</option>
+                      <option value="CLOSED">CLOSED</option>
+                      <option value="ARCHIVED">ARCHIVED</option>
+                    </select>
+                  ) : (
+                    <span className={`status-badge status-${item.status.toLowerCase().replace(/_/g, '-')}`}>
+                      <span />
+                      {item.status}
+                    </span>
+                  )}
+                  {item.assigned_officer_name ? (
+                    <span className="case-officer-pill">
+                      <UserIcon size={12} />
+                      <span className="case-officer-name">{item.assigned_officer_name}</span>
+                    </span>
+                  ) : (
+                    <span className="case-officer-unassigned">Unassigned</span>
                   )}
                 </div>
               </td>
