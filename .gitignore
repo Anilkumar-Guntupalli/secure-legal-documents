@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# macOS
+.DS_Store
+
+# Local uploads and generated files
+uploads/
+storage/
+*.log
+
+# Temporary backups and generated archives
+backups/
+lexvault-frontend.zip
+*.zip
+*.db
+*.sqlite
+*.sqlite3
+
+# Local test evidence uploaded separately
+synthetic-evidence.txt
+test-data/

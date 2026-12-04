@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.lexvault.checkpoint</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/REPLACE/WITH/TRUSTED/PYTHON3</string>
+        <string>-m</string>
+        <string>app.core.checkpoint_service</string>
+        <string>--socket</string>
+        <string>/Users/Shared/LexVaultCheckpoint/run/checkpoint.sock</string>
+        <string>--history</string>
+        <string>/Users/lexvault-checkpoint/Library/Application Support/LexVaultCheckpoint/history.jsonl</string>
+        <string>--group</string>
+        <string>lexvault-checkpoint</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/REPLACE/WITH/LEXVAULT/REPOSITORY</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONPATH</key>
+        <string>/REPLACE/WITH/LEXVAULT/REPOSITORY/backend</string>
+    </dict>
+    <key>UserName</key>
+    <string>lexvault-checkpoint</string>
+    <key>GroupName</key>
+    <string>lexvault-checkpoint</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+</dict>
+</plist>
